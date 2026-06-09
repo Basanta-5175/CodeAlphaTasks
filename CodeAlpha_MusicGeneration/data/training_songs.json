@@ -1,0 +1,45 @@
+{
+  "topic": "Small MIDI-style note dataset for AI music generation",
+  "songs": [
+    {
+      "title": "Morning Scale",
+      "style": "classical",
+      "notes": ["C4", "D4", "E4", "F4", "G4", "A4", "B4", "C5", "B4", "A4", "G4", "F4", "E4", "D4", "C4"]
+    },
+    {
+      "title": "Simple Waltz",
+      "style": "classical",
+      "notes": ["C4", "E4", "G4", "E4", "D4", "F4", "A4", "F4", "E4", "G4", "C5", "G4", "F4", "A4", "D5", "A4"]
+    },
+    {
+      "title": "Calm Practice Melody",
+      "style": "classical",
+      "notes": ["E4", "F4", "G4", "REST", "G4", "A4", "G4", "E4", "D4", "E4", "F4", "REST", "E4", "D4", "C4"]
+    },
+    {
+      "title": "Bright Arpeggio",
+      "style": "classical",
+      "notes": ["C4", "E4", "G4", "C5", "G4", "E4", "C4", "REST", "D4", "F4", "A4", "D5", "A4", "F4", "D4"]
+    },
+    {
+      "title": "Jazz Steps",
+      "style": "jazz",
+      "notes": ["C4", "D#4", "F4", "G4", "A#4", "G4", "F4", "D#4", "C4", "REST", "D4", "F4", "A4", "G4"]
+    },
+    {
+      "title": "Minor Walk",
+      "style": "jazz",
+      "notes": ["A3", "C4", "D4", "E4", "G4", "E4", "D4", "C4", "A3", "C4", "E4", "G4", "A4"]
+    },
+    {
+      "title": "Response Phrase",
+      "style": "classical",
+      "notes": ["G4", "G4", "A4", "G4", "E4", "REST", "F4", "F4", "G4", "F4", "D4", "REST", "E4", "D4", "C4"]
+    },
+    {
+      "title": "Ending Phrase",
+      "style": "classical",
+      "notes": ["C5", "B4", "A4", "G4", "F4", "E4", "D4", "C4", "E4", "G4", "C5", "REST", "C4"]
+    }
+  ]
+}
