@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>CodeAlpha Music Generation</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  </head>
+  <body>
+    <main class="app-container">
+      <section class="intro">
+        <p class="task-label">CodeAlpha Task 3</p>
+        <h1>Music Generation with AI</h1>
+        <p>
+          Generate a new melody from a tiny RNN trained on collected MIDI-style
+          note sequences. Preview the result and download it as a MIDI file.
+        </p>
+      </section>
+
+      <section class="main-layout">
+        <div class="generator-panel">
+          <form id="music-form" class="music-form">
+            <div class="form-grid">
+              <label>
+                Seed note
+                <select id="seed-note" name="seed_note">
+                  {% for note in seed_notes %}
+                    <option value="{{ note }}" {% if note == "C4" %}selected{% endif %}>{{ note }}</option>
+                  {% endfor %}
+                </select>
+              </label>
+
+              <label>
+                Notes
+                <input id="length" name="length" type="number" min="8" max="64" value="32">
+              </label>
+
+              <label>
+                Creativity
+                <input id="temperature" name="temperature" type="range" min="0.4" max="1.4" step="0.1" value="0.9">
+                <span id="temperature-value">0.9</span>
+              </label>
+            </div>
+
+            <button id="generate-button" type="submit">Generate Music</button>
+          </form>
+
+          <div class="result-box">
+            <div class="result-header">
+              <h2>Generated Melody</h2>
+              <div class="actions">
+                <button id="play-button" type="button" disabled>Play Preview</button>
+                <a id="download-link" class="download-link disabled" href="#" download>Download MIDI</a>
+              </div>
+            </div>
+            <p id="status-text">Choose settings and generate a melody.</p>
+            <div id="notes-output" class="notes-output"></div>
+          </div>
+        </div>
+
+        <aside class="data-panel">
+          <h2>Training Data</h2>
+          <p>
+            The model trained for {{ trained_epochs }} epochs on {{ songs|length }}
+            short songs with {{ vocab_size }} unique notes.
+          </p>
+          <ul>
+            {% for song in songs %}
+              <li>
+                <strong>{{ song.title }}</strong>
+                <span>{{ song.style }}</span>
+              </li>
+            {% endfor %}
+          </ul>
+        </aside>
+      </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+  </body>
+</html>
