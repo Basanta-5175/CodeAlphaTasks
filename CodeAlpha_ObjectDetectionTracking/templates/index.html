@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>CodeAlpha Object Detection</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  </head>
+  <body>
+    <main class="app-container">
+      <section class="intro">
+        <p class="task-label">CodeAlpha Task 4</p>
+        <h1>Object Detection and Tracking</h1>
+        <p>
+          Detect objects with a pretrained COCO-SSD model and keep simple
+          tracking IDs across frames.
+        </p>
+      </section>
+
+      <section class="workspace">
+        <div class="viewer-panel">
+          <div class="viewer-toolbar">
+            <button id="camera-button" type="button">Start Camera</button>
+            <label class="file-button">
+              Upload Image or Video
+              <input id="file-input" type="file" accept="image/*,video/*">
+            </label>
+            <button id="demo-button" type="button">Run Sample Demo</button>
+            <button id="stop-button" type="button" disabled>Stop</button>
+            <label class="threshold-control">
+              Min confidence
+              <input id="confidence-threshold" type="range" min="0.3" max="0.9" step="0.05" value="0.7">
+              <span id="confidence-value">70%</span>
+            </label>
+          </div>
+
+          <div class="canvas-wrap">
+            <canvas id="output-canvas" width="960" height="540"></canvas>
+            <video id="video-source" playsinline muted></video>
+            <img id="image-source" alt="">
+          </div>
+
+          <p id="status-text">Loading detection model...</p>
+        </div>
+
+        <aside class="stats-panel">
+          <h2>Live Results</h2>
+          <div class="stat-grid">
+            <div>
+              <span>Model</span>
+              <strong id="model-state">Loading</strong>
+            </div>
+            <div>
+              <span>FPS</span>
+              <strong id="fps-value">0</strong>
+            </div>
+            <div>
+              <span>Detections</span>
+              <strong id="detection-count">0</strong>
+            </div>
+            <div>
+              <span>Tracked IDs</span>
+              <strong id="track-count">0</strong>
+            </div>
+          </div>
+
+          <h2>Detected Objects</h2>
+          <ul id="object-list" class="object-list">
+            <li>No objects yet.</li>
+          </ul>
+          <p class="model-note">
+            COCO-SSD detects only its trained classes. Unknown items may be ignored
+            instead of forcing a weak label.
+          </p>
+        </aside>
+      </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.20.0/dist/tf.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/coco-ssd"></script>
+    <script src="{{ url_for('static', filename='js/tracker.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+  </body>
+</html>
