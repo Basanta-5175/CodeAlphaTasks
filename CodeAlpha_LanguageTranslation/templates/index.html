@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>CodeAlpha Language Translation Tool</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="intro" aria-labelledby="page-title">
+        <p class="project-label">CodeAlpha Task 1</p>
+        <h1 id="page-title">Language Translation Tool</h1>
+        <p>
+          Enter text, choose source and target languages, send the request to a
+          translation API, and display the translated response clearly.
+        </p>
+      </section>
+
+      <section class="translator-panel" aria-label="Translation form">
+        <form id="translation-form">
+          <div class="field-row">
+            <label for="source">From</label>
+            <select id="source" name="source">
+              {% for code, name in source_languages.items() %}
+                <option value="{{ code }}" {% if code == "auto" %}selected{% endif %}>{{ name }}</option>
+              {% endfor %}
+            </select>
+
+            <button class="swap-button" type="button" id="swap-languages" aria-label="Swap languages">
+              Swap
+            </button>
+
+            <label for="target">To</label>
+            <select id="target" name="target">
+              {% for code, name in target_languages.items() %}
+                <option value="{{ code }}" {% if code == "ne" %}selected{% endif %}>{{ name }}</option>
+              {% endfor %}
+            </select>
+          </div>
+
+          <label for="text">Text to translate</label>
+          <textarea id="text" name="text" maxlength="1000" placeholder="Type something like: Hello, how are you today?"></textarea>
+          <div class="form-footer">
+            <span id="char-count">0 / 1000</span>
+            <button type="submit" id="translate-button">Translate</button>
+          </div>
+        </form>
+
+        <div class="result-box" aria-live="polite">
+          <div class="result-header">
+            <h2>Translated text</h2>
+            <div class="result-actions">
+              <button type="button" id="copy-button" disabled>Copy</button>
+              <button type="button" id="speak-button" disabled>Speak</button>
+            </div>
+          </div>
+          <p id="status-message">Your translation will appear here.</p>
+          <p id="meta-output"></p>
+          <p id="translated-output"></p>
+        </div>
+
+        <div class="history-box">
+          <h2>Translation history</h2>
+          <ul id="history-list">
+            <li>No translations yet.</li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+  </body>
+</html>
