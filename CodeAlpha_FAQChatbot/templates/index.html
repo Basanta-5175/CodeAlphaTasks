@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>CodeAlpha FAQ Chatbot</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  </head>
+  <body>
+    <main class="app-container">
+      <section class="intro">
+        <p class="task-label">CodeAlpha Task 2</p>
+        <h1>FAQ Chatbot</h1>
+        <p>
+          Ask a question about the CodeAlpha AI Internship. The chatbot finds
+          the closest FAQ using TF-IDF and cosine similarity.
+        </p>
+      </section>
+
+      <section class="chat-layout">
+        <div class="chat-box">
+          <div id="messages" class="messages" aria-live="polite">
+            <div class="message bot-message">
+              Hi! Ask me about the AI internship, Task 2, GitHub submission, or demo preparation.
+            </div>
+          </div>
+
+          <form id="chat-form" class="chat-form">
+            <label for="question">Your question</label>
+            <div class="input-row">
+              <input
+                id="question"
+                name="question"
+                type="text"
+                autocomplete="off"
+                placeholder="Example: How do I submit my project?"
+              >
+              <button id="ask-button" type="submit">Ask</button>
+            </div>
+          </form>
+        </div>
+
+        <aside class="faq-list">
+          <h2>Sample FAQs</h2>
+          <ul>
+            {% for item in faqs[:6] %}
+              <li>{{ item.question }}</li>
+            {% endfor %}
+          </ul>
+        </aside>
+      </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+  </body>
+</html>
